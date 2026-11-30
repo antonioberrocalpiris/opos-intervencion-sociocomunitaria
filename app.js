@@ -1,7 +1,7 @@
 import { topics, questions, guides, sequences, cases, topicReferences } from './data.js?v=4';
 import { filterCycles, filterLaws, normalizeSearch, scoreQuestions, selectQuestions, shuffle, validateImport } from './logic.js?v=5';
 import { legislation, stages } from './oposicion.js?v=5';
-import { cycles } from './ciclos.js?v=3';
+import { cycles } from './ciclos.js?v=4';
 import { officialTopics } from './temario-oficial.js?v=4';
 import { parsePrivateIndex, searchPrivateDocuments, searchDocumentIndex } from './material-search.js?v=2';
 import { documentIndex } from './indice-material.js';
