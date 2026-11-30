@@ -37,7 +37,7 @@ const cycleCodes = {
   'Educación Infantil': 'SSC3-2',
   'Mediación Comunicativa': 'SSC3-4',
   'Promoción de Igualdad de Género': 'SSC3-5',
-  'Servicios Funerarios': 'Clave pendiente de confirmar',
+  'Servicios Funerarios': 'SSC2-2*',
   'Formación para la Movilidad Segura y Sostenible': 'Clave pendiente de confirmar',
   'Enseñanza y Animación Sociodeportiva': 'AFD3-1',
   'Acondicionamiento Físico': 'AFD3-2',
@@ -45,12 +45,34 @@ const cycleCodes = {
   'Guía en el Medio Natural y de Tiempo Libre': 'AFD2-1',
   'Educación y Control Ambiental': 'SEA3-1'
 };
+const cycleWarnings = {
+  'Servicios Funerarios': {
+    text: 'Conflicto en la clave: el Anexo 6 aportado indica SSC2-1 en su tabla general (p. 4), pero SSC2-2 en la ficha del ciclo (p. 8). La web muestra SSC2-2 siguiendo la ficha detallada; confirma la clave en la oferta oficial extremeña antes de usarla.',
+    sources: [{ title: 'Real Decreto 533/2025 · título estatal en BOE', url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2025-14086' }]
+  },
+  'Animación Sociocultural y Turística': {
+    text: 'Conflicto de horas: el Anexo 6 aportado asigna 125 horas a 1128 Desarrollo comunitario (p. 11); la Instrucción 13/2024, anexo 51, y esta ficha indican 130. Para la distribución extremeña se muestra la instrucción oficial; contrasta cualquier actualización posterior.',
+    sources: [superior]
+  },
+  'Integración Social': {
+    text: 'Diferencia de clasificación: el Anexo 6 aportado coloca 1665 Digitalización en «Otros módulos» (p. 18), mientras esta ficha recoge atribución compartida según TodoFP. Comprueba la ficha de atribución docente y la distribución autonómica vigentes.',
+    sources: [{ title: 'Atribución docente por módulo · TodoFP', url: `https://todofp.es/que-estudiar/familias-profesionales/${attributionPaths['Integración Social']}/atribucion-docente.html` }, superior]
+  },
+  'Educación Infantil': {
+    text: 'Diferencia de clasificación: el Anexo 6 aportado incluye 1665 Digitalización y 1708 Sostenibilidad en «Otros módulos» (p. 14); esta ficha los recoge como módulos de atribución compartida según TodoFP. Comprueba la atribución docente y la distribución vigentes.',
+    sources: [{ title: 'Atribución docente por módulo · TodoFP', url: `https://todofp.es/que-estudiar/familias-profesionales/${attributionPaths['Educación Infantil']}/atribucion-docente.html` }, superior]
+  },
+  'Mediación Comunicativa': {
+    text: 'Diferencia de clasificación: el Anexo 6 aportado sitúa 1665 Digitalización y 1708 Sostenibilidad en «Otros módulos» (p. 24); esta ficha los recoge como módulos de atribución compartida según TodoFP. Comprueba la atribución docente y la distribución vigentes.',
+    sources: [{ title: 'Atribución docente por módulo · TodoFP', url: `https://todofp.es/que-estudiar/familias-profesionales/${attributionPaths['Mediación Comunicativa']}/atribucion-docente.html` }, superior]
+  }
+};
 const transversal = (grade, digitalCourse, sustainabilityCourse) => [
   [`${grade === 'medio' ? '1664' : '1665'} · Digitalización aplicada a los sectores productivos`, `${digitalCourse} · 30 horas; atribución compartida`],
   ['1708 · Sostenibilidad aplicada al sistema productivo', `${sustainabilityCourse} · 30 horas; atribución compartida`]
 ];
 const cycle = (title, grade, boe, doe, modules, note, extra = []) => ({
-  title, code: cycleCodes[title] || 'Clave pendiente de confirmar', grade, modules: modules.map(([name, course]) => ({ name, course })),
+  title, code: cycleCodes[title] || 'Clave pendiente de confirmar', grade, warning: cycleWarnings[title], modules: modules.map(([name, course]) => ({ name, course })),
   note,
   sources: [
     { title: 'Título estatal · BOE', url: `https://www.boe.es/buscar/act.php?id=${boe}` },
@@ -69,7 +91,7 @@ export const cycles = [
     ['0211 · Destrezas sociales', '2.º · 115 horas'],
     ...transversal('medio', '1.º', '1.º'),
     ['1713 · Proyecto intermodular', '2.º · 50 horas; atribución compartida']
-  ], 'Decreto extremeño 197/2013; cursos y horas según anexo 34 de la Instrucción consolidada 12/2024. Confirma posteriores cambios y el curso aplicable.', [medio]),
+  ], 'Decreto extremeño 197/2013, modificado por Decreto 19/2021; cursos y horas según anexo 34 de la Instrucción consolidada 12/2024. Confirma posteriores cambios y el curso aplicable.', [medio, { title: 'Decreto 19/2021 · modificación curricular DOE', url: 'https://doe.juntaex.es/eli/es-ex/d/2021/03/24/19/dof/spa/pdf' }]),
   cycle('Integración Social', 'Grado superior · Servicios Socioculturales y a la Comunidad', 'BOE-A-2012-10866', '2014/1920o/14040250', [
     ['0337 · Contexto de la intervención social', '1.º · 130 horas'],
     ['0342 · Promoción de la autonomía personal', '1.º · 200 horas'],
@@ -98,7 +120,7 @@ export const cycles = [
     ['0018 · Intervención con familias y atención a menores en riesgo social', '2.º · 130 horas'],
     ...transversal('superior', '1.º', '2.º'),
     ['0019 · Proyecto intermodular de atención a la infancia', '2.º · 80 horas; atribución compartida']
-  ], 'Decreto extremeño 173/2008 y sus modificaciones; distribución según anexo 52 de la Instrucción 13/2024. Impartir este ciclo de FP no equivale a ser docente de la etapa de Educación Infantil.', [superior]),
+  ], 'Decreto extremeño 173/2008 y sus modificaciones, incluido el Decreto 61/2012; distribución según anexo 52 de la Instrucción 13/2024. Impartir este ciclo de FP no equivale a ser docente de la etapa de Educación Infantil.', [superior, { title: 'Decreto 61/2012 · modificación curricular DOE', url: 'https://doe.juntaex.es/eli/es-ex/d/2012/04/13/61/dof/spa/pdf' }]),
   cycle('Mediación Comunicativa', 'Grado superior · Servicios Socioculturales y a la Comunidad', 'BOE-A-2014-10871', '2016/500o/16040033', [
     ['1111 · Metodología de la integración social de las personas con dificultades de comunicación, lenguaje y habla', '1.º · 135 horas'],
     ['1112 · Sensibilización social y participación', '1.º · 135 horas'],

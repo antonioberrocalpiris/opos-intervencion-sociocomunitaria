@@ -363,6 +363,16 @@ function renderCycles() {
   for (const cycle of matches) {
     const card = make('article', null, 'card source-list');
     card.append(make('p', cycle.grade, 'eyebrow'), make('h3', `${cycle.title} · ${cycle.code}`), make('p', cycle.note));
+    if (cycle.warning) {
+      const warning = make('div', null, 'notice');
+      warning.append(make('strong', 'Advertencia de contraste. '), make('span', cycle.warning.text));
+      for (const source of cycle.warning.sources || []) {
+        const link = make('a', source.title + ' ↗');
+        link.href = source.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+        const row = make('p'); row.append(link); warning.append(row);
+      }
+      card.append(warning);
+    }
     const list = make('ul', null, 'cycle-modules');
     for (const module of cycle.modules) list.append(make('li', `${module.name} — ${module.course}`));
     card.append(make('strong', 'Módulos identificados para 590108 · Intervención Sociocomunitaria'), list);

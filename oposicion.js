@@ -71,6 +71,35 @@ export const legislation = [
     url: 'https://www.educarex.es/fp/curriculo-ex.html'
   },
   {
+    area: 'Currículo autonómico', scope: ['Extremadura'], kind: 'Instrucciones',
+    title: 'Instrucciones consolidadas 12/2024 y 13/2024 · Distribución curricular GM y GS',
+    summary: 'Regulan aspectos organizativos del currículo y la secuenciación de módulos para ciclos de grado medio y superior en Extremadura. El Anexo 6 aportado las usa como referencia para horas y cursos.',
+    application: 'Contrasta el anexo del ciclo y la versión consolidada vigente. La atribución docente se verifica además módulo a módulo en la ficha oficial de profesorado.',
+    url: 'https://www.educarex.es/pub/cont/com/0019/documentos/normativa/formacion-profesional/Instrucci%C3%B3n_Consolidada_ccff_gs_2024_2025(F).pdf',
+    extra: { text: 'Instrucción consolidada 12/2024 · grado medio', url: 'https://www.educarex.es/pub/cont/com/0019/documentos/Instrucci%C3%B3n_Consolidada_ccff_gm_2024_2025_.pdf' }
+  },
+  {
+    area: 'Currículo autonómico', scope: ['Extremadura'], kind: 'Instrucción',
+    title: 'Instrucción 3/2026 · Organización de FP presencial 2026–2027',
+    summary: 'Dicta normas para los centros de FP presencial en Extremadura durante el curso académico 2026–2027.',
+    application: 'Úsala para aspectos organizativos del curso indicado; no sustituye el real decreto del título ni el currículo autonómico del ciclo.',
+    url: 'https://www.educarex.es/pub/cont/com/0019/documentos/Instruccion_FP_curso_26_27%28F%29.pdf'
+  },
+  {
+    area: 'Currículo autonómico', scope: ['Extremadura'], kind: 'Instrucción',
+    title: 'Instrucción 4/2026 · Evaluación de los grados C, D y E',
+    summary: 'Regula evaluación, acreditación, certificación y titulación en enseñanzas presenciales de los grados C, D y E en Extremadura.',
+    application: 'Comprueba su ámbito, modalidad y régimen transitorio antes de aplicarla a la evaluación de un ciclo.',
+    url: 'https://www.educarex.es/fp/evaluacion-promocion-titulacion-d.html'
+  },
+  {
+    area: 'Currículo autonómico', scope: ['Extremadura'], kind: 'Instrucción',
+    title: 'Instrucción 34/2025 · Formación en empresa u organismo equiparado',
+    summary: 'Establece normas autonómicas para organizar la fase de formación en empresa u organismo equiparado en FP presencial.',
+    application: 'El Anexo 6 aportado la cita junto con las instrucciones de los cursos siguientes. Revisa si ha sido modificada o sustituida para el curso aplicable.',
+    url: 'https://www.educarex.es/fp/feoe-prl.html'
+  },
+  {
     area: 'Inclusión', scope: ['Estatal'], kind: 'Real decreto legislativo',
     title: 'Real Decreto Legislativo 1/2013 · Derechos de las personas con discapacidad',
     summary: 'Texto refundido de la Ley General de derechos de las personas con discapacidad y de su inclusión social.',
