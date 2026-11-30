@@ -29,12 +29,28 @@ const attributionPaths = {
   'Guía en el Medio Natural y de Tiempo Libre': 'actividades-fisicas-deportivas/guia-medio-natural-tiempo-libre',
   'Educación y Control Ambiental': 'seguridad-medio-ambiente/educacion-control-ambiental'
 };
+// Claves de oferta de FP en Extremadura; títulos sin clave confirmada quedan señalados.
+const cycleCodes = {
+  'Atención a Personas en Situación de Dependencia': 'SSC2-1',
+  'Integración Social': 'SSC3-3',
+  'Animación Sociocultural y Turística': 'SSC3-1',
+  'Educación Infantil': 'SSC3-2',
+  'Mediación Comunicativa': 'SSC3-4',
+  'Promoción de Igualdad de Género': 'SSC3-5',
+  'Servicios Funerarios': 'Clave pendiente de confirmar',
+  'Formación para la Movilidad Segura y Sostenible': 'Clave pendiente de confirmar',
+  'Enseñanza y Animación Sociodeportiva': 'AFD3-1',
+  'Acondicionamiento Físico': 'AFD3-2',
+  'Actividades Ecuestres': 'AFD2-2',
+  'Guía en el Medio Natural y de Tiempo Libre': 'AFD2-1',
+  'Educación y Control Ambiental': 'SEA3-1'
+};
 const transversal = (grade, digitalCourse, sustainabilityCourse) => [
   [`${grade === 'medio' ? '1664' : '1665'} · Digitalización aplicada a los sectores productivos`, `${digitalCourse} · 30 horas; atribución compartida`],
   ['1708 · Sostenibilidad aplicada al sistema productivo', `${sustainabilityCourse} · 30 horas; atribución compartida`]
 ];
 const cycle = (title, grade, boe, doe, modules, note, extra = []) => ({
-  title, grade, modules: modules.map(([name, course]) => ({ name, course })),
+  title, code: cycleCodes[title] || 'Clave pendiente de confirmar', grade, modules: modules.map(([name, course]) => ({ name, course })),
   note,
   sources: [
     { title: 'Título estatal · BOE', url: `https://www.boe.es/buscar/act.php?id=${boe}` },

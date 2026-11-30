@@ -61,7 +61,7 @@ export function filterCycles(cycles, { query = '', grade = 'all', course = 'all'
   const search = normalizeSearch(query.trim());
   return cycles.flatMap(cycle => {
     if (grade !== 'all' && !cycle.grade.startsWith(grade)) return [];
-    const cycleMatch = normalizeSearch(`${cycle.title} ${cycle.grade}`).includes(search);
+    const cycleMatch = normalizeSearch(`${cycle.code} ${cycle.title} ${cycle.grade}`).includes(search);
     const modules = cycle.modules.filter(module => {
       const shared = module.course.includes('atribución compartida');
       return (course === 'all' || module.course.startsWith(course))

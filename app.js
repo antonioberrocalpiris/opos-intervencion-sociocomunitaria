@@ -362,7 +362,7 @@ function renderCycles() {
   if (!matches.length) $('cycle-list').append(make('p', 'No se han encontrado ciclos con ese texto.', 'muted'));
   for (const cycle of matches) {
     const card = make('article', null, 'card source-list');
-    card.append(make('p', cycle.grade, 'eyebrow'), make('h3', cycle.title), make('p', cycle.note));
+    card.append(make('p', cycle.grade, 'eyebrow'), make('h3', `${cycle.title} · ${cycle.code}`), make('p', cycle.note));
     const list = make('ul', null, 'cycle-modules');
     for (const module of cycle.modules) list.append(make('li', `${module.name} — ${module.course}`));
     card.append(make('strong', 'Módulos identificados para 590108 · Intervención Sociocomunitaria'), list);
